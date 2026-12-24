@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Découvrez votre message magique de Noël.">
+
+    <title>Votre Surprise | Christmas Surprise</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/surprise.css">
+</head>
+
+<body>
+
+    <main class="surprise-page">
+
+        <!-- Fond magique -->
+        <div class="surprise-sky"></div>
+
+        <!-- Neige -->
+        <div id="surprise-snow"></div>
+
+        <!-- Contenu principal -->
+        <section class="surprise-content">
+
+            <p class="surprise-subtitle">
+                A SPECIAL CHRISTMAS MESSAGE
+            </p>
+
+            <h1>Une surprise vous attend...</h1>
+
+            <p class="book-instruction">
+                Ouvrez le livre pour découvrir votre message.
+            </p>
+
+            <!-- Livre enchanté -->
+            <div class="book-scene">
+
+                <button
+                    type="button"
+                    class="magic-book"
+                    id="magic-book"
+                    aria-label="Ouvrir le livre enchanté">
+
+                    <div class="book-cover">
+
+                        <div class="book-decoration">
+                            ✦
+                        </div>
+
+                        <h2>
+                            Christmas<br>
+                            Memories
+                        </h2>
+
+                        <p>
+                            Édition spéciale de Noël
+                        </p>
+
+                        <div class="book-star">
+                            ★
+                        </div>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+            <!-- Message révélé -->
+            <section class="message-section" id="message-section">
+
+                <div class="message-paper">
+
+                    <h2 id="message-title">
+                        Joyeux Noël !
+                    </h2>
+
+                    <p id="message-text"></p>
+
+                    <div class="magic-quill" id="magic-quill">
+                        🪶
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Retour à l'accueil -->
+            <a href="index.html" class="home-link">
+                ← Retour à l'accueil
+            </a>
+
+        </section>
+
+    </main>
+
+    
+
+    <!-- JavaScript -->
+    <script src="js/surprise.js"></script>
+
+</body>
+</html>

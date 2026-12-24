@@ -1,0 +1,972 @@
+
+/* =====================================
+   CHRISTMAS SURPRISE
+   PAGE DU LIVRE ENCHANTÉ
+===================================== */
+
+:root {
+    --night: #071426;
+    --deep-blue: #10243D;
+    --gold: #D6B46A;
+    --white: #F5F7FF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--night);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+}
+
+/* FOND PRINCIPAL */
+
+.surprise-page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(34, 69, 105, 0.45),
+            transparent 65%
+        ),
+        linear-gradient(
+            to bottom,
+            #020914,
+            #071426 55%,
+            #10243D
+        );
+}
+
+/* CIEL ÉTOILÉ */
+
+.surprise-sky {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, white, transparent),
+        radial-gradient(2px 2px at 75% 15%, white, transparent),
+        radial-gradient(1px 1px at 45% 35%, white, transparent),
+        radial-gradient(2px 2px at 85% 45%, white, transparent),
+        radial-gradient(1px 1px at 25% 65%, white, transparent);
+
+    background-size: 300px 300px;
+    opacity: 0.7;
+    animation: stars 8s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+    from { opacity: 0.4; }
+    to { opacity: 0.9; }
+}
+
+/* NEIGE */
+
+#surprise-snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* CONTENU */
+
+.surprise-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.surprise-subtitle {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.surprise-content > h1 {
+    font-family: 'Cinzel', serif;
+    color: #F8E8B5;
+    font-size: clamp(25px, 4vw, 45px);
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(214, 180, 106, 0.35);
+}
+
+.book-instruction {
+    color: #D7E0ED;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+/* SCÈNE DU LIVRE */
+
+.book-scene {
+    perspective: 1200px;
+    width: 270px;
+    height: 370px;
+    margin: 15px auto 35px;
+}
+
+/* LIVRE FERMÉ */
+
+.magic-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1200px;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+}
+
+.book-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8C1D2C,
+            #54101D 55%,
+            #2F0B15
+        );
+
+    border: 3px solid #D6B46A;
+    border-radius: 8px 15px 15px 8px;
+
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,0.4),
+        inset 0 0 0 8px rgba(214,180,106,0.12),
+        0 0 25px rgba(214,180,106,0.15);
+
+    transition: transform 1.5s ease;
+}
+
+.book-cover::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(
+        to right,
+        #39101A,
+        #D6B46A,
+        #54101D
+    );
+}
+
+.book-decoration {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px gold;
+}
+
+.book-cover h2 {
+    font-family: 'Cinzel', serif;
+    color: #F8E8B5;
+    font-size: 27px;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(214,180,106,0.5);
+}
+
+.book-cover p {
+    color: #E4C98E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+.book-star {
+    color: var(--gold);
+    font-size: 25px;
+    margin-top: 25px;
+    animation: starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: 0.5;
+        text-shadow: 0 0 5px gold;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px gold;
+    }
+}
+
+/* MESSAGE */
+
+.message-section {
+    display: none;
+    width: min(90%, 650px);
+    margin: 20px auto;
+}
+
+.message-paper {
+    position: relative;
+    padding: 45px 35px;
+    min-height: 280px;
+    background: linear-gradient(
+        135deg,
+        #FFF5D9,
+        #F1DDAF
+    );
+    border: 3px solid var(--gold);
+    border-radius: 8px;
+    color: #49331C;
+    box-shadow: 0 0 40px rgba(214,180,106,0.3);
+}
+
+.message-paper h2 {
+    font-family: 'Cinzel', serif;
+    color: #8B5A24;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+#message-text {
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: left;
+}
+
+.magic-quill {
+    display: none;
+    font-size: 35px;
+    text-align: right;
+    margin-top: 15px;
+}
+
+/* MUSIQUE */
+
+.music-controls {
+    margin-top: 15px;
+}
+
+#music-button {
+    padding: 13px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    background: rgba(7,20,38,0.6);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#music-button:hover {
+    background: var(--gold);
+    color: var(--night);
+}
+
+/* RETOUR ACCUEIL */
+
+.home-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #D6B46A;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.home-link:hover {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .surprise-content {
+        padding: 40px 15px;
+    }
+
+    .book-scene {
+        width: 220px;
+        height: 310px;
+    }
+
+    .book-cover h2 {
+        font-size: 22px;
+    }
+
+    .message-paper {
+        padding: 30px 20px;
+    }
+
+    #message-text {
+        font-size: 15px;
+    }
+}
+
+
+
+
+/* =====================================
+   ANIMATION D'OUVERTURE DU LIVRE
+===================================== */
+
+.magic-book.book-opened .book-cover {
+    transform: rotateY(-115deg);
+    transform-origin: left center;
+    opacity: 0.15;
+}
+
+.magic-book.book-opened {
+    pointer-events: none;
+}
+
+
+
+/* =====================================
+   LECTEUR MUSICAL YOUTUBE
+===================================== */
+
+.music-controls {
+    width: 100%;
+    max-width: 420px;
+    margin: 40px auto 25px;
+    text-align: center;
+}
+
+.music-controls p {
+    color: #D6B46A;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.youtube-player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(214, 180, 106, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(214, 180, 106, 0.15);
+}
+
+.youtube-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+
+
+/* =====================================
+   ÉTOILES MAGIQUES
+===================================== */
+
+.surprise-content {
+    position: relative;
+    isolation: isolate;
+}
+
+.magic-star {
+    position: absolute;
+    z-index: -1;
+    color: #D6B46A;
+    font-size: 13px;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: 0 0 8px #D6B46A, 0 0 18px #D6B46A;
+    animation: magicStarGlow 4s ease-in-out infinite;
+}
+
+@keyframes magicStarGlow {
+
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.5) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) rotate(90deg);
+    }
+}
+
+
+
+
+/* =====================================
+   HALO MAGIQUE DERRIÈRE LE LIVRE
+===================================== */
+
+.book-scene {
+    position: relative;
+    isolation: isolate;
+}
+
+.book-scene::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(214, 180, 106, 0.30) 0%,
+        rgba(214, 180, 106, 0.12) 40%,
+        transparent 72%
+    );
+    filter: blur(25px);
+    z-index: -1;
+    animation: bookHalo 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes bookHalo {
+    0%, 100% {
+        opacity: 0.55;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+@media (max-width: 600px) {
+    .book-scene::before {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+
+
+/* =====================================
+   PARTICULES LUMINEUSES
+===================================== */
+
+.floating-particle {
+
+    position: absolute;
+
+    width: var(--particle-size);
+    height: var(--particle-size);
+
+    background: #D6B46A;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    box-shadow:
+        0 0 8px #D6B46A,
+        0 0 18px rgba(214, 180, 106, 0.8);
+
+    animation: floatingMagic 7s ease-in-out infinite;
+
+    z-index: -1;
+}
+
+@keyframes floatingMagic {
+
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.4);
+    }
+
+    25% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.2);
+    }
+
+    75% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-65px) scale(0.3);
+    }
+}
+
+
+
+
+/* =====================================
+   LIVRE ENCHANTÉ - COUVERTURE LUXUEUSE
+===================================== */
+
+.book-cover {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #D6B46A;
+    border-radius: 8px 16px 16px 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8f1728,
+            #4b0915 45%,
+            #761323 75%,
+            #350710
+        );
+
+    box-shadow:
+        inset 5px 0 12px rgba(255, 255, 255, 0.12),
+        inset -5px 0 12px rgba(0, 0, 0, 0.45),
+        0 0 15px rgba(214, 180, 106, 0.25),
+        0 18px 35px rgba(0, 0, 0, 0.55);
+}
+
+/* Double bordure dorée */
+
+.book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 180, 106, 0.8);
+    border-radius: 5px 12px 12px 5px;
+    pointer-events: none;
+}
+
+.book-cover::after {
+    content: "✦  ❖  ✦";
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #D6B46A;
+    font-size: 18px;
+    letter-spacing: 7px;
+}
+
+/* Titre du livre */
+
+.book-cover h2 {
+    color: #F5D995;
+    text-shadow:
+        0 0 5px rgba(214, 180, 106, 0.7),
+        0 0 15px rgba(214, 180, 106, 0.4);
+    letter-spacing: 2px;
+}
+
+/* Décoration supérieure */
+
+.book-decoration {
+    color: #F5D995;
+    text-shadow: 0 0 12px #D6B46A;
+    animation: coverDecorationGlow 3s ease-in-out infinite;
+}
+
+/* Étoile centrale */
+
+.book-star {
+    color: #F5D995;
+    text-shadow:
+        0 0 8px #D6B46A,
+        0 0 20px #D6B46A;
+    animation: coverStarGlow 2s ease-in-out infinite;
+}
+
+@keyframes coverDecorationGlow {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes coverStarGlow {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+
+
+/* =====================================
+   OUVERTURE RÉALISTE DU LIVRE EN 3D
+===================================== */
+
+.book-scene {
+    perspective: 1400px;
+    perspective-origin: center center;
+}
+
+.magic-book {
+    transform-style: preserve-3d;
+    transition: transform 1.2s ease;
+}
+
+.book-cover {
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition:
+        transform 1.8s cubic-bezier(0.65, 0, 0.35, 1),
+        box-shadow 1.5s ease;
+}
+
+/* Ouverture du livre */
+
+.magic-book.book-opened .book-cover {
+    transform: rotateY(-155deg);
+    box-shadow:
+        inset 5px 0 12px rgba(255, 255, 255, 0.1),
+        0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Léger mouvement du livre */
+
+.magic-book.book-opened {
+    transform: translateX(15px) rotateY(-5deg);
+}
+
+/* Ombre des pages */
+
+.book-scene::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 25px;
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    filter: blur(15px);
+    border-radius: 50%;
+    z-index: -1;
+    transition: opacity 1s ease;
+}
+
+.magic-book.book-opened + .book-scene::after {
+    opacity: 0.3;
+}
+
+
+/* =====================================
+   EXPLOSION DE LUMIÈRE DORÉE
+   À L'OUVERTURE DU LIVRE
+===================================== */
+
+.magic-book {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+
+/* Halo lumineux autour du livre */
+
+.magic-book::after {
+    content: "";
+    position: absolute;
+    inset: -120px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 231, 160, 0.75) 0%,
+        rgba(214, 180, 106, 0.45) 25%,
+        rgba(214, 180, 106, 0.15) 50%,
+        transparent 72%
+    );
+
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+        opacity 1.2s ease,
+        transform 1.8s ease;
+}
+
+/* Déclenchement à l'ouverture */
+
+.magic-book.book-opened::after {
+    opacity: 1;
+    transform: scale(1.2);
+    animation: goldenBurst 3s ease-in-out infinite;
+}
+
+@keyframes goldenBurst {
+    0%, 100% {
+        filter: brightness(1);
+        transform: scale(1.1);
+    }
+
+    50% {
+        filter: brightness(1.5);
+        transform: scale(1.3);
+    }
+}
+
+
+/* =====================================
+   APPARITION MAGIQUE DU MESSAGE
+===================================== */
+
+.message-section {
+    animation: letterReveal 1.5s ease forwards;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.92);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Papier précieux */
+
+.message-paper {
+    position: relative;
+    border: 1px solid rgba(214, 180, 106, 0.8);
+    border-radius: 12px;
+    background:
+        linear-gradient(135deg, #fff9e9, #f3e4c5, #fff8e8);
+    box-shadow:
+        0 0 20px rgba(214, 180, 106, 0.25),
+        0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Bordure intérieure */
+
+.message-paper::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(160, 119, 48, 0.35);
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+/* Titre du message */
+
+.message-paper h2 {
+    color: #8f1728;
+    font-family: "Playfair Display", serif;
+    text-shadow: 0 1px 2px rgba(143, 23, 40, 0.15);
+}
+
+/* Texte du message */
+
+#message-text {
+    color: #49351f;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* Petite touche dorée */
+
+.magic-quill {
+    filter: drop-shadow(0 0 8px rgba(214, 180, 106, 0.8));
+}
+
+/* =====================================
+   PAGES INTÉRIEURES DU LIVRE
+===================================== */
+
+.book-scene {
+    position: relative;
+}
+
+.magic-book {
+    position: relative;
+}
+
+/* Pages visibles derrière la couverture */
+
+.magic-book::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px 14px 14px 5px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #fff9e9 0px,
+        #fff9e9 3px,
+        #e6d5ad 4px,
+        #fff9e9 5px
+    );
+
+    border: 1px solid #d6b46a;
+    box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.3);
+
+    z-index: -1;
+    transition: transform 1.5s ease;
+}
+
+/* Les pages se déploient à l'ouverture */
+
+.magic-book.book-opened::before {
+    transform: translateX(12px) rotateY(-8deg);
+}
+
+
+/* =====================================
+   ANIMATION DES ÉTINCELLES
+===================================== */
+
+.book-spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+
+    background: #ffe6a3;
+    box-shadow:
+        0 0 8px #ffe6a3,
+        0 0 18px #d6b46a;
+
+    opacity: 0;
+    pointer-events: none;
+
+    animation: sparkExplosion 2s ease-out forwards;
+}
+
+@keyframes sparkExplosion {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+            )
+            scale(0);
+    }
+}
+
+
+
+/* =====================================
+   LUMIÈRE DE LA PLUME MAGIQUE
+===================================== */
+
+.magic-quill {
+    animation: quillGlow 1.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes quillGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px #d6b46a);
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 18px #ffe6a3);
+        transform: translateY(-6px) rotate(5deg);
+    }
+}
+
+/* Texte écrit progressivement */
+
+#message-text {
+    text-shadow: 0 0 1px rgba(143, 23, 40, 0.2);
+    transition: text-shadow 0.3s ease;
+}
+
+/* =====================================
+   FLOCONS DE NEIGE
+===================================== */
+
+#surprise-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.surprise-snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    animation: surpriseSnowFall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes surpriseSnowFall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+    }
+}
